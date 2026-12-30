@@ -1,0 +1,21 @@
+services:
+  gutlog:
+    image: gutlog:local
+    pull_policy: never
+    container_name: gutlog
+    restart: unless-stopped
+    ports:
+      - "4010:8080"
+    volumes:
+      - gutlog-data:/data
+volumes:
+  gutlog-data:
+x-casaos:
+  main: gutlog
+  title:
+    custom: GutLog
+    en_us: GutLog
+  icon: http://192.168.1.240:4010/icon.png
+  index: /
+  scheme: http
+  port_map: "4010"

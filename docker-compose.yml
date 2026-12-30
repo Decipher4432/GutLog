@@ -1,0 +1,11 @@
+services:
+  gutlog:
+    image: ghcr.io/decipher4432/gutlog:latest
+    container_name: gutlog
+    restart: unless-stopped
+    ports:
+      - "4010:8080"
+    volumes:
+      - gutlog-data:/data
+volumes:
+  gutlog-data:
